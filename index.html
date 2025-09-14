@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><!-- Valid HTML5 charset [20] -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Mobile meta [20] -->
+  <title>Cloud Intern Portfolio</title>
+
+  <!-- Google Fonts with preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><!-- Preconnect hint [12] -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Preconnect to gstatic [12] -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><!-- Fonts link pattern [12] -->
+
+  <!-- Bootstrap 5 via CDN (CSS and JS bundle with SRI for integrity) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"><!-- Official CDN snippet [5] -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script><!-- Bundle + Popper [5] -->
+
+  <meta name="description" content="Aspiring Cloud/DevOps Intern portfolio showcasing skills, a mini project, and a 30-day learning plan."><!-- Mobile-friendly meta [20] -->
+
+  <style>
+    /* Base and accessibility */
+    :root{
+      --bg:#0b132b;      /* Dark navy for high contrast */
+      --card:#1c2541;    /* Card/background panels */
+      --accent:#5bc0be;  /* Accent teal */
+      --accent-2:#6fffe9;/* Lighter accent */
+      --text:#f2f2f2;    /* Primary text */
+      --muted:#cbd5e1;   /* Muted text */
+      --chip-bg:#0e7490; /* Chip background */
+    }
+    html{scroll-behavior:smooth;} /* Smooth in-page jumps [7][13] */
+    body{
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* Google Font + fallbacks [12] */
+      background: linear-gradient(180deg,var(--bg),#0e1a3a);
+      color: var(--text);
+      line-height:1.6;
+    }
+    a{color: var(--accent-2);text-decoration: none;}
+    a:focus, button:focus { outline: 2px dashed var(--accent-2); outline-offset: 2px; } /* Keyboard focus */
+    .navbar{background-color: rgba(28,37,65,.85)!important; backdrop-filter: blur(6px);}
+    .navbar-brand, .nav-link{color: var(--text)!important;}
+    .nav-link:hover, .nav-link:focus{color: var(--accent)!important;}
+
+    header{
+      padding: 5rem 0 3rem;
+      background: radial-gradient(1000px 500px at 20% -10%, rgba(91,192,190,.25), transparent);
+    }
+    .hero h1{font-weight:700;}
+    .hero p.lead{color:var(--muted);}
+
+    section{padding: 4rem 0;}
+    .section-card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    /* Chips */
+    .chip{
+      display:inline-block;
+      padding:.4rem .75rem;
+      margin:.25rem .4rem .25rem 0;
+      border-radius:999px;
+      background: var(--chip-bg);
+      color: #e6faff;
+      font-weight:600;
+      font-size:.95rem;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    /* Project card */
+    .project-card{
+      background: linear-gradient(180deg, #15223f, #121c36);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:12px;
+      overflow:hidden;
+    }
+    .project-card .card-body{color:var(--text);}
+    .btn-accent{
+      background: var(--accent);
+      color:#062025;
+      border:none;
+      font-weight:700;
+    }
+    .btn-accent:hover{background: var(--accent-2); color:#052126;}
+
+    /* Buttons group in contact */
+    .btn-outline-light{border-color: var(--accent-2); color: var(--accent-2);}
+    .btn-outline-light:hover{background: var(--accent-2); color:#042026;}
+
+    /* Back to top */
+    #backToTop{
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1000;
+      display: none;
+      border-radius: 999px;
+      padding:.6rem .8rem;
+      background: var(--accent);
+      color:#062025;
+      border: none;
+      box-shadow: 0 6px 20px rgba(5, 249, 230, .25);
+    }
+    #backToTop:hover{background: var(--accent-2);}
+
+    /* Footer */
+    footer{
+      padding:2rem 0;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,.08);
+      background: #0a122a;
+    }
+
+    /* Small tweaks */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="home">
+    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#home">Cloud Intern</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navMain" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Mini Project</a></li>
+            <li class="nav-item"><a class="nav-link" href="#plan">Learning Plan</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container hero">
+      <div class="row align-items-center mt-5 pt-4">
+        <div class="col-lg-8">
+          <h1 class="display-5">Utkarsh Patel</h1>
+          <p class="lead mb-3">Aspiring Cloud/DevOps Intern</p>
+          <p class="mb-0 text-white-50">Fast learner focused on AWS foundations, hands-on labs, and reliable deployments.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <main>
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="h3 mb-3">About</h2>
+        <div class="section-card">
+          <p class="mb-0">
+            Rapid, structured learner with growing experience in core cloud building blocks and automation. Interested in AWS services and practical deployments that ship value quickly. Communicates clearly, documents processes, and iterates fast.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title" class="h3 mb-3">Skills</h2>
+        <div class="section-card">
+          <span class="chip">Cloud Basics</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Git/GitHub</span>
+          <span class="chip">S3 Static Hosting</span>
+          <span class="chip">Networking Fundamentals</span>
+          <span class="chip">Python Basics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Project -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 id="projects-title" class="h3 mb-3">Mini Project</h2>
+        <div class="project-card card">
+          <div class="card-body">
+            <h3 class="h5 card-title mb-2">Static Portfolio on GitHub Pages</h3>
+            <p class="card-text mb-3">
+              Deployed a responsive single-file site using Bootstrap via CDN and Google Fonts; configured GitHub Pages to serve from the main branch. Demonstrates semantic HTML, accessible contrast, smooth anchor navigation, and fast load with minimal scripts.
+            </p>
+            <a class="btn btn-accent me-2" href="https://username.github.io/cloud-intern-portfolio/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn btn-outline-light" href="https://github.com/username/cloud-intern-portfolio" target="_blank" rel="noopener">Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Plan -->
+    <section id="plan" aria-labelledby="plan-title">
+      <div class="container">
+        <h2 id="plan-title" class="h3 mb-3">Learning Plan (30 days)</h2>
+        <div class="section-card">
+          <ol class="mb-0">
+            <li class="mb-2">Week 1: AWS core concepts (IAM, EC2, S3), Linux basics, Git workflow; publish one small README write-up.</li>
+            <li class="mb-2">Week 2: S3 static hosting and Route 53 basics; automate deploys with GitHub Actions; document steps.</li>
+            <li class="mb-2">Week 3: Networking fundamentals (VPC, subnets, security groups) and CLI practice; build a minimal lab.</li>
+            <li>Week 4: Python scripts for automation, review and refactor mini project, and prepare concise portfolio notes.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="h3 mb-3">Contact</h2>
+        <div class="section-card">
+          <p class="mb-3">Reach out for internship opportunities and collaboration.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-outline-light" href="mailto:email@example.com">Email</a>
+            <a class="btn btn-outline-light" href="https://github.com/username" target="_blank" rel="noopener">GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container text-center">
+      <small>&copy; <span id="year"></span> Name Surname. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    // Lightweight helpers, no heavy scripts
+    (function(){
+      const backBtn = document.getElementById('backToTop');
+      const yearEl = document.getElementById('year');
+      yearEl.textContent = new Date().getFullYear();
+
+      const toggleBtn = () => {
+        if (window.scrollY > 300) backBtn.style.display = 'inline-block';
+        else backBtn.style.display = 'none';
+      };
+      window.addEventListener('scroll', toggleBtn, {passive:true});
+      backBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+      toggleBtn();
+    })();
+  </script>
+</body>
+</html>
